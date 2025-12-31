@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  # --- Service 01 ---
+  app:
+    build: .
+    ports:
+      - "8080:5000"  # වම් පැත්ත වෙනස් කරන්න පුළුවන්
+    volumes:
+      - .:/app       # Code වෙනස් කරනකොට Live update වෙන්න
+    environment:
+      - DB_HOST=db   # Database එකට කනෙක්ට් වෙන්න නම
+
+  # --- Service 02 (Database) ---
+  db:
+    image: postgres:13-alpine # හෝ mysql හෝ redis
+    environment:
+      POSTGRES_PASSWORD: password
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:

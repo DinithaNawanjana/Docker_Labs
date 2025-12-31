@@ -1,0 +1,20 @@
+version: '1.0'
+
+services:
+  my-website:
+    build: .
+    ports:
+      - "8080:8000"
+    volumes:
+      - .:/app
+    container_name: python_web
+
+  my_database:
+    image: redis:alpine
+    container_name: redis_db
+  
+  my-nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    container_name: nginx

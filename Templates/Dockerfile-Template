@@ -1,0 +1,19 @@
+# 1. Base Image (මෙතන නම වෙනස් කරන්න: node:14 හෝ python:3.9)
+FROM python:3.9-slim
+
+# 2. Work Directory (මේක වෙනස් කරන්න ඕන නෑ)
+WORKDIR /app
+
+# 3. Dependencies (මේක වෙනස් කරන්න ඕන නෑ)
+# Node නම් package.json, Python නම් requirements.txt
+COPY requirements.txt . 
+RUN pip install -r requirements.txt
+
+# 4. Code Copy (මේක වෙනස් කරන්න එපා)
+COPY . .
+
+# 5. Port (ඔයාගේ Port එක දාන්න)
+EXPOSE 5000
+
+# 6. Start Command (Python ද Node ද කියල වෙනස් කරන්න)
+CMD ["python", "app.py"]
